@@ -1,6 +1,9 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../app/models/categorie.php';
+require_once __DIR__ . '/../app/models/produit.php';
 use app\models\categorie;
+use app\models\produit;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::set('flight.debug', true);
@@ -11,9 +14,9 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 
 function page($vue, $donnees = [], $titre = 'Accueil') {
-    $model = new categorie(Flight::db());
-    $cat = $model->getListCategorie();
-    Flight::render('partials/header', ['categorie' => $cat], 'header');
+    // $model = new categorie(Flight::db());
+    // $cat = $model->getListCategorie();
+    Flight::render('partials/header', [], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
