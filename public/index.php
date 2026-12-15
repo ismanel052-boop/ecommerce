@@ -1,6 +1,5 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
-use app\controller;
 use app\models\categorie;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -25,4 +24,9 @@ Flight::route('/', function () {
     page('home', [], 'Accueil');
 });
 
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $produits = produits_par_categorie($id);
+    page('produits', ['produits' => $produits]);
+});
 Flight::start();
