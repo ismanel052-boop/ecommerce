@@ -12,16 +12,14 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 
 function page($vue, $donnees = [], $titre = 'Accueil') {
-    Flight::render('partials/header', [], 'header');
+    $model = new categorie(Flight::db());
+    $cat = $model->getListCategorie();
+    Flight::render('partials/header', ['categorie' => $cat], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
 }
-function header(){
-        $model = new categorie(Flight::db());
-        $cat = $model->getListCategorie();
-        Flight::render('header.php',['categorie'=> $cat]);   
-}
+
 
 Flight::route('/', function () {
     page('home', [], 'Accueil');
