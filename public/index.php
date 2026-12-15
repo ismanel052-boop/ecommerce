@@ -1,5 +1,7 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+use app\controller;
+use app\models\categorie;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::set('flight.debug', true);
@@ -14,6 +16,11 @@ function page($vue, $donnees = [], $titre = 'Accueil') {
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
+}
+function header(){
+        $model = new categorie(Flight::db());
+        $cat = $model->getListCategorie();
+        Flight::render('header.php',['categorie'=> $cat]);   
 }
 
 Flight::route('/', function () {
