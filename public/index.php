@@ -28,12 +28,19 @@ Flight::route('/', function () {
 });
 
 Flight::route('/categorie/@id:[0-9]+', function ($id) {
-    $cat = categorie_par_id($id);
+    $cat = categorie::parId($id);
     if (!$cat) { Flight::notFound(); return; }
 
     page('produits', [
         'titre'    => $cat['nom'],
-        'produits' => produits_par_categorie($id),
-    ]);
+        'produits' => produit::parCategorie($id),
+    ], $cat['nom']);
+});
+
+Flight::route('/produits', function () {
+    page('produits', [
+        'titre'    => 'Tous les produits',
+        'produits' => produit::tous(),
+    ], 'Tous les produits');
 });
 Flight::start();
