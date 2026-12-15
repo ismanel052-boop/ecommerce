@@ -22,5 +22,17 @@ function categorie_par_id($id)
     $stmt->execute([':id' => $id]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
+function fiche_produit($id)
+{
+    $stmt = Flight::db()->prepare(
+        'SELECT id, nom, prix, description, note, photo, categorie_id
+         FROM produit
+         WHERE id = :id'
+    );
+    $stmt->execute([':id' => $id]);
+    $produit = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $produit ?: null; // fetch() renvoie false si rien n'est trouvé
+}
 
 }
